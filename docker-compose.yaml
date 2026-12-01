@@ -1,0 +1,42 @@
+
+services:
+  database:
+    image: mongo:9.0
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+    restart: unless-stopped
+    volumes:
+      - db-data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      MONGO_URI: "mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@database:27017/?authSource=admin"
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:5173"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
