@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 
-const API_URL = 'http://localhost:5000/api/notes';
+// Ruta relativa: Vite la reenvia al backend (ver vite.config.js)
+const API_URL = '/api/notes';
 
 function App() {
   const [notes, setNotes] = useState([]);

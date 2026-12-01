@@ -32,6 +32,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    environment:
+      API_PROXY_TARGET: "http://backend:5000"
     ports:
       - "80:5173"
     restart: unless-stopped
