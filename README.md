@@ -43,7 +43,7 @@ docker build -t note-taker-backend:latest ./backend
 docker build -t note-taker-frontend:latest ./frontend
 
 # 2. Deploy
-kubectl apply -k k8s/
+kubectl apply -f k8s/
 kubectl get pods,svc -w
 
 # 3. Open the app

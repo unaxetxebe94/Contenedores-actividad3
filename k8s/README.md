@@ -1,23 +1,23 @@
 # Kubernetes · 11 - Note Taker
 
 Manifiestos divididos por recurso para que cada archivo sea facil de leer y
-modificar. El contenido es equivalente al antiguo `deployment.yaml`.
+modificar. Se aplican directamente con `kubectl`, sin Kustomize ni Helm.
+El contenido es equivalente al antiguo `deployment.yaml`.
 
 ```
 k8s/
-├── kustomization.yaml        # agrupa todos los recursos
-├── secret.yaml               # credenciales de MongoDB
-├── mongodb/
-│   ├── pvc.yaml              # volumen persistente (1Gi)
-│   ├── deployment.yaml       # MongoDB 9.0 (1 replica)
-│   └── service.yaml          # ClusterIP :27017
-├── backend/
-│   ├── deployment.yaml       # Express + Mongoose (2 replicas)
-│   └── service.yaml          # ClusterIP :5000
-└── frontend/
-    ├── deployment.yaml       # Vite + React (2 replicas)
-    └── service.yaml          # NodePort :30080
+├── 01-secret.yaml               # credenciales de MongoDB
+├── 02-mongodb-pvc.yaml          # volumen persistente (1Gi)
+├── 03-mongodb-deployment.yaml   # MongoDB 9.0 (1 replica)
+├── 04-mongodb-service.yaml      # ClusterIP :27017
+├── 05-backend-deployment.yaml   # Express + Mongoose (2 replicas)
+├── 06-backend-service.yaml      # ClusterIP :5000
+├── 07-frontend-deployment.yaml  # Vite + React (2 replicas)
+└── 08-frontend-service.yaml     # NodePort :30080
 ```
+
+El prefijo numerico solo indica el orden recomendado de aplicacion (primero
+el Secret, luego la base de datos, despues la API y por ultimo la web).
 
 ## Desplegar
 
@@ -27,12 +27,12 @@ k8s/
 docker build -t note-taker-backend:latest ./backend
 docker build -t note-taker-frontend:latest ./frontend
 
-# 2. Desplegar todo de una vez
-kubectl apply -k k8s/
+# 2. Desplegar todo
+kubectl apply -f k8s/
 kubectl get pods,svc -w
 
-# Alternativa sin Kustomize (aplica todos los YAML de forma recursiva)
-kubectl apply -f k8s/ -R
+# Eliminar todo
+kubectl delete -f k8s/
 ```
 
 ## Abrir la aplicacion
