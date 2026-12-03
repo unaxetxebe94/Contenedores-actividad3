@@ -1,0 +1,19 @@
+# -----------------------------------------------------------------------------
+# Backend · Service (solo accesible dentro del cluster)
+# -----------------------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels:
+    app: note-taker
+    tier: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: note-taker
+    tier: backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http

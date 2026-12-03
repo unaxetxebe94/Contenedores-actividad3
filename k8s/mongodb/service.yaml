@@ -1,0 +1,19 @@
+# -----------------------------------------------------------------------------
+# MongoDB · Service (solo accesible dentro del cluster)
+# -----------------------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  labels:
+    app: note-taker
+    tier: database
+spec:
+  type: ClusterIP
+  selector:
+    app: note-taker
+    tier: database
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: mongodb

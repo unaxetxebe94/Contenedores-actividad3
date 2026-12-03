@@ -29,10 +29,11 @@ This is a full-stack app, so you need to run TWO servers simultaneously.
 `docker compose up -d --build` and open http://localhost.
 
 ### 4. Run with Kubernetes
-`deployment.yaml` contains the whole stack: MongoDB (Secret + PVC + Deployment),
-the backend and the frontend (both with 2 replicas), plus their Services.
-Only the frontend is exposed outside the cluster (NodePort `30080`); Vite
-forwards `/api` requests to the `backend` Service, so there is no hardcoded
+The manifests live in `k8s/`, split into one file per resource (see
+`k8s/README.md`). They deploy the whole stack: MongoDB (Secret + PVC +
+Deployment), the backend and the frontend (both with 2 replicas), plus their
+Services. Only the frontend is exposed outside the cluster (NodePort `30080`);
+Vite forwards `/api` requests to the `backend` Service, so there is no hardcoded
 API URL and no CORS.
 
 ```bash
@@ -42,7 +43,7 @@ docker build -t note-taker-backend:latest ./backend
 docker build -t note-taker-frontend:latest ./frontend
 
 # 2. Deploy
-kubectl apply -f deployment.yaml
+kubectl apply -k k8s/
 kubectl get pods,svc -w
 
 # 3. Open the app
