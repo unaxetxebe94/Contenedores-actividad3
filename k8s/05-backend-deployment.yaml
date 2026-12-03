@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: note-taker-backend:latest
+          image: unaxetxebe94/11-note-taker-backend
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
