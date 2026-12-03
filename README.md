@@ -32,9 +32,9 @@ This is a full-stack app, so you need to run TWO servers simultaneously.
 The manifests live in `k8s/`, split into one file per resource (see
 `k8s/README.md`). They deploy the whole stack: MongoDB (Secret + PVC +
 Deployment), the backend and the frontend (both with 2 replicas), plus their
-Services. Only the frontend is exposed outside the cluster (NodePort `30080`);
-Vite forwards `/api` requests to the `backend` Service, so there is no hardcoded
-API URL and no CORS.
+Services. Only the frontend is exposed outside the cluster through a
+`LoadBalancer` on port 80 (EKS creates an ELB); Vite forwards `/api` requests to
+the `backend` Service, so there is no hardcoded API URL and no CORS.
 
 ```bash
 # 1. Build the images (kind: `kind load docker-image ...` afterwards,
@@ -47,9 +47,9 @@ kubectl apply -f k8s/
 kubectl get pods,svc -w
 
 # 3. Open the app
-minikube service frontend --url              # minikube
-kubectl port-forward svc/frontend 8080:80    # any cluster
-# Docker Desktop / kind: http://localhost:30080
+kubectl get svc frontend -w                  # wait for the ELB DNS (EKS)
+minikube service frontend --url              # minikube (needs `minikube tunnel`)
+kubectl port-forward svc/frontend 8080:80    # fallback without a cloud provider
 ```
 
 ## Code Explanation

@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# Frontend · Service (unico expuesto fuera del cluster: NodePort 30080)
+# Frontend · Service (unico expuesto fuera del cluster: LoadBalancer :80)
 # -----------------------------------------------------------------------------
 apiVersion: v1
 kind: Service
@@ -9,7 +9,7 @@ metadata:
     app: note-taker
     tier: frontend
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: note-taker
     tier: frontend
@@ -17,4 +17,3 @@ spec:
     - name: http
       port: 80
       targetPort: http
-      nodePort: 30080

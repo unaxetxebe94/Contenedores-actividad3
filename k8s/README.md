@@ -13,7 +13,7 @@ k8s/
 ├── 05-backend-deployment.yaml   # Express + Mongoose (2 replicas)
 ├── 06-backend-service.yaml      # ClusterIP :5000
 ├── 07-frontend-deployment.yaml  # Vite + React (2 replicas)
-└── 08-frontend-service.yaml     # NodePort :30080
+└── 08-frontend-service.yaml     # LoadBalancer :80
 ```
 
 El prefijo numerico solo indica el orden recomendado de aplicacion (primero
@@ -38,10 +38,16 @@ kubectl delete -f k8s/
 ## Abrir la aplicacion
 
 ```bash
-minikube service frontend --url              # minikube
-kubectl port-forward svc/frontend 8080:80    # cualquier cluster
-# Docker Desktop / kind: http://localhost:30080
+# Esperar a que el cloud provider cree el balanceador y muestre su DNS
+kubectl get svc frontend -w
+
+# EKS: abrir http://<EXTERNAL-IP>
+minikube service frontend --url              # minikube (requiere `minikube tunnel`)
+kubectl port-forward svc/frontend 8080:80    # alternativa si no hay balanceador
 ```
 
-El navegador solo habla con el frontend: Vite reenvia `/api` al Service
-`backend` gracias a la variable `API_PROXY_TARGET`.
+En EKS, `type: LoadBalancer` crea un Elastic Load Balancer (ELB) delante de los
+nodos y le asigna un nombre DNS público; el Security Group lo gestiona AWS. En
+kind no hay cloud provider, asi que el Service se queda en `<pending>` y hay que
+usar `port-forward`. El navegador solo habla con el frontend: Vite reenvia `/api`
+al Service `backend` gracias a la variable `API_PROXY_TARGET`.
