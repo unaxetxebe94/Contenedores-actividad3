@@ -7,17 +7,21 @@ El contenido es equivalente al antiguo `deployment.yaml`.
 ```
 k8s/
 ├── 01-secret.yaml               # credenciales de MongoDB
-├── 02-mongodb-pvc.yaml          # volumen persistente (1Gi)
-├── 03-mongodb-deployment.yaml   # MongoDB 9.0 (1 replica)
-├── 04-mongodb-service.yaml      # ClusterIP :27017
-├── 05-backend-deployment.yaml   # Express + Mongoose (2 replicas)
-├── 06-backend-service.yaml      # ClusterIP :5000
-├── 07-frontend-deployment.yaml  # Vite + React (2 replicas)
-└── 08-frontend-service.yaml     # LoadBalancer :80
+├── 02-mongodb-deployment.yaml   # MongoDB 9.0 (1 replica, emptyDir)
+├── 03-mongodb-service.yaml      # ClusterIP :27017
+├── 04-backend-deployment.yaml   # Express + Mongoose (2 replicas)
+├── 05-backend-service.yaml      # ClusterIP :5000
+├── 06-frontend-deployment.yaml  # Vite + React (2 replicas)
+└── 07-frontend-service.yaml     # LoadBalancer :80
 ```
 
 El prefijo numerico solo indica el orden recomendado de aplicacion (primero
 el Secret, luego la base de datos, despues la API y por ultimo la web).
+
+MongoDB usa un volumen `emptyDir` en `/data/db` para no depender de una
+StorageClass ni de un volumen EBS. Es efimero: los datos se pierden cuando se
+borra el pod. En un entorno real se sustituiria por un PVC con un provisionador
+CSI.
 
 ## Desplegar
 

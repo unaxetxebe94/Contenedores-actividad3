@@ -10,8 +10,8 @@ metadata:
     tier: database
 spec:
   replicas: 1
-  # Recreate: el PVC es ReadWriteOnce y MongoDB no puede arrancar en paralelo
-  # sobre el mismo volumen.
+  # Recreate: MongoDB no debe ejecutarse en paralelo; cada pod tendria su
+  # propio emptyDir y los datos quedarian divididos.
   strategy:
     type: Recreate
   selector:
@@ -74,7 +74,9 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+      # emptyDir: no requiere StorageClass ni volumen EBS. Es efimero: se crea
+      # con el pod y se borra con el, asi que los datos no sobreviven a un
+      # reinicio del pod. Suficiente para la practica, no para produccion.
       volumes:
         - name: data
-          persistentVolumeClaim:
-            claimName: mongodb-data
+          emptyDir: {}

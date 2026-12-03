@@ -30,9 +30,9 @@ This is a full-stack app, so you need to run TWO servers simultaneously.
 
 ### 4. Run with Kubernetes
 The manifests live in `k8s/`, split into one file per resource (see
-`k8s/README.md`). They deploy the whole stack: MongoDB (Secret + PVC +
-Deployment), the backend and the frontend (both with 2 replicas), plus their
-Services. Only the frontend is exposed outside the cluster through a
+`k8s/README.md`). They deploy the whole stack: MongoDB (Secret + Deployment
+with an `emptyDir` volume), the backend and the frontend (both with 2
+replicas), plus their Services. Only the frontend is exposed outside the cluster through a
 `LoadBalancer` on port 80 (EKS creates an ELB); Vite forwards `/api` requests to
 the `backend` Service, so there is no hardcoded API URL and no CORS.
 
