@@ -10,6 +10,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: "0.0.0.0",
+    // El DNS del ELB cambia cada vez que se recrea el Service. En un servidor
+    // de desarrollo se acepta cualquier host; en produccion no se usaria Vite.
+    allowedHosts: true,
     proxy: {
       // El navegador pide /api/... al mismo origen (el frontend) y Vite
       // reenvia la peticion al backend. Asi no hay CORS ni URLs fijas.

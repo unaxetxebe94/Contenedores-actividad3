@@ -23,7 +23,7 @@ spec:
       containers:
         - name: frontend
           image: unaxetxebe94/11-note-taker-frontend:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 5173
