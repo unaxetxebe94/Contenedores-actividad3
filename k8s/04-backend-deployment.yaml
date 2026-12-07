@@ -22,8 +22,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: unaxetxebe94/11-note-taker-backend
-          imagePullPolicy: IfNotPresent
+          image: unaxetxebe94/11-note-taker-backend:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 5000

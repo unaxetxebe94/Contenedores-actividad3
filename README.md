@@ -37,12 +37,13 @@ replicas), plus their Services. Only the frontend is exposed outside the cluster
 the `backend` Service, so there is no hardcoded API URL and no CORS.
 
 ```bash
-# 1. Build the images (kind: `kind load docker-image ...` afterwards,
-#    minikube: run the builds after `eval $(minikube docker-env)`).
-docker build -t note-taker-backend:latest ./backend
-docker build -t note-taker-frontend:latest ./frontend
+# 1. Build and publish the images (they are already available on Docker Hub).
+docker build -t unaxetxebe94/11-note-taker-backend:latest ./backend
+docker build -t unaxetxebe94/11-note-taker-frontend:latest ./frontend
+docker push unaxetxebe94/11-note-taker-backend:latest
+docker push unaxetxebe94/11-note-taker-frontend:latest
 
-# 2. Deploy
+# 2. Deploy (the manifests pull from Docker Hub)
 kubectl apply -f k8s/
 kubectl get pods,svc -w
 
@@ -51,6 +52,10 @@ kubectl get svc frontend -w                  # wait for the ELB DNS (EKS)
 minikube service frontend --url              # minikube (needs `minikube tunnel`)
 kubectl port-forward svc/frontend 8080:80    # fallback without a cloud provider
 ```
+
+For a local cluster, the same images can be pulled from Docker Hub or loaded
+with `kind load docker-image unaxetxebe94/11-note-taker-backend:latest` (and
+the frontend equivalent).
 
 ## Code Explanation
 

@@ -25,11 +25,17 @@ CSI.
 
 ## Desplegar
 
+Los manifiestos usan las imagenes publicadas en Docker Hub
+(`unaxetxebe94/11-note-taker-backend:latest` y
+`unaxetxebe94/11-note-taker-frontend:latest`), asi que no hace falta construir
+nada para desplegar en EKS. Para reconstruirlas y publicarlas:
+
 ```bash
-# 1. Construir las imagenes (kind: `kind load docker-image ...` despues;
-#    minikube: ejecutar los builds tras `eval $(minikube docker-env)`).
-docker build -t note-taker-backend:latest ./backend
-docker build -t note-taker-frontend:latest ./frontend
+# 1. Construir y publicar las imagenes
+docker build -t unaxetxebe94/11-note-taker-backend:latest ./backend
+docker build -t unaxetxebe94/11-note-taker-frontend:latest ./frontend
+docker push unaxetxebe94/11-note-taker-backend:latest
+docker push unaxetxebe94/11-note-taker-frontend:latest
 
 # 2. Desplegar todo
 kubectl apply -f k8s/
